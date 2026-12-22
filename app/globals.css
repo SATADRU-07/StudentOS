@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-background: var(--sos-bg-primary);
+  --color-background-secondary: var(--sos-bg-secondary);
+  --color-sidebar: var(--sos-bg-sidebar);
+  --color-card: var(--sos-bg-card);
+  --color-elevated: var(--sos-bg-elevated);
+  --color-accent-purple: var(--sos-accent-purple);
+  --color-accent-cyan: var(--sos-accent-cyan);
+  --color-status-success: var(--sos-status-success);
+  --color-status-warning: var(--sos-status-warning);
+  --color-status-danger: var(--sos-status-danger);
+  --color-foreground: var(--sos-text-primary);
+  --color-muted: var(--sos-text-secondary);
+  --color-border-subtle: var(--sos-border);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: var(--sos-radius-sm);
+  --radius-md: var(--sos-radius-md);
+  --radius-lg: var(--sos-radius-lg);
+  --radius-xl: var(--sos-radius-xl);
+}
+
+@layer base {
+  * {
+    border-color: var(--sos-border);
+  }
+
+  body {
+    background-color: var(--sos-bg-primary);
+    color: var(--sos-text-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sos-accent-purple);
+    outline-offset: 2px;
+  }
+}

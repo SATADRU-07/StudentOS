@@ -1,0 +1,211 @@
+/* StudentOS Design System Tokens & Surfaces
+ * Dark-first SaaS palette inspired by Linear, Vercel, Notion, and Raycast.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Core Backgrounds — Midnight Aurora */
+  --sos-bg-primary: #070912;
+  --sos-bg-secondary: #0b1020;
+  --sos-bg-sidebar: #070a14;
+  --sos-bg-card: #11182a;
+  --sos-bg-elevated: #161f36;
+  --sos-bg-glass: rgba(14, 19, 34, 0.72);
+
+  /* Brand Accents */
+  --sos-accent-purple: #9275ff;
+  --sos-accent-purple-bright: #b29dff;
+  --sos-accent-purple-muted: rgba(146, 117, 255, 0.16);
+  --sos-accent-cyan: #55d6e8;
+  --sos-accent-cyan-muted: rgba(85, 214, 232, 0.14);
+  --sos-accent-blue: #658bff;
+
+  /* Semantic Status Accents */
+  --sos-status-success: #34d399;
+  --sos-status-success-muted: rgba(52, 211, 153, 0.14);
+  --sos-status-warning: #fbbf24;
+  --sos-status-warning-muted: rgba(251, 191, 36, 0.14);
+  --sos-status-danger: #fb7185;
+  --sos-status-danger-muted: rgba(251, 113, 133, 0.14);
+
+  /* Text Hierarchy */
+  --sos-text-primary: #f5f6fc;
+  --sos-text-secondary: #929cb3;
+  --sos-text-muted: #68738d;
+
+  /* Borders */
+  --sos-border: rgba(255, 255, 255, 0.085);
+  --sos-border-strong: rgba(255, 255, 255, 0.16);
+  --sos-border-accent: rgba(146, 117, 255, 0.44);
+
+  /* Shadows */
+  --sos-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --sos-shadow-card: 0 16px 38px -14px rgba(0, 0, 0, 0.76), inset 0 1px 0 rgba(255, 255, 255, 0.065);
+  --sos-shadow-elevated: 0 26px 60px -16px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --sos-shadow-glow-purple: 0 0 36px -6px rgba(146, 117, 255, 0.56);
+  --sos-shadow-glow-cyan: 0 0 36px -6px rgba(85, 214, 232, 0.44);
+
+  /* Spacing & Layout Conventions */
+  --sos-header-height: 3.75rem;
+  --sos-sidebar-width: 16.25rem;
+  --sos-sidebar-collapsed: 4.5rem;
+  --sos-container-max: 90rem;
+  --sos-space-section: 2rem;
+  --sos-space-card: 1.25rem;
+
+  /* Border Radius Scale */
+  --sos-radius-sm: 0.5rem;
+  --sos-radius-md: 0.75rem;
+  --sos-radius-lg: 1rem;
+  --sos-radius-xl: 1.25rem;
+
+  /* Scrollbar Colors (Thumb vs Track >= 3:1 contrast) */
+  --scrollbar-thumb: #566582;
+  --scrollbar-track: #090b10;
+
+  /* Responsive Breakpoint Reference */
+  --sos-bp-sm: 640px;
+  --sos-bp-md: 768px;
+  --sos-bp-lg: 1024px;
+  --sos-bp-xl: 1280px;
+}
+
+/* Native Browser UI Theming */
+html {
+  background-color: var(--sos-bg-primary);
+  color: var(--sos-text-primary);
+  accent-color: var(--sos-accent-purple);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: auto;
+}
+
+::selection {
+  background-color: rgba(139, 124, 255, 0.32);
+  color: var(--sos-text-primary);
+}
+
+/* Prevent scroll chaining behind native modal dialogs */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(5, 7, 11, 0.74);
+  backdrop-filter: blur(6px);
+}
+
+/* Scrollbar Fallbacks for older WebKit/Blink engines */
+@supports not (scrollbar-color: auto) {
+  html,
+  .sos-scroll {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar,
+  .sos-scroll::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  html::-webkit-scrollbar-track,
+  .sos-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  html::-webkit-scrollbar-thumb,
+  .sos-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 3px solid var(--scrollbar-track);
+  }
+}
+
+.sos-scroll {
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-width: auto;
+}
+
+/* Base container — lets the live WebGL Aurora Ribbon shader shine through cleanly */
+.sos-surface-texture {
+  background-color: var(--sos-bg-primary);
+}
+
+.sos-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #dcd4ff 48%, #7be2f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sos-glass {
+  background: rgba(13, 18, 32, 0.64);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+}
+
+.sos-perspective {
+  perspective: 1100px;
+}
+
+.sos-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.sos-card-surface {
+  background-color: var(--sos-bg-card);
+  border: 1px solid var(--sos-border);
+  border-radius: var(--sos-radius-lg);
+  box-shadow: var(--sos-shadow-card);
+}
+
+.sos-elevated-surface {
+  background-color: var(--sos-bg-elevated);
+  border: 1px solid var(--sos-border);
+  border-radius: var(--sos-radius-md);
+  box-shadow: var(--sos-shadow-elevated);
+}
+
+/* Motion Utilities (Compositor-friendly, reduced-motion safe) */
+@keyframes sos-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sos-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.sos-animate-in {
+  opacity: 1;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sos-fade-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.sos-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.075) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sos-shimmer 2s linear infinite;
+  }
+}

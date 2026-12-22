@@ -1,0 +1,10 @@
+.next
+.open-next
+.wrangler
+.studentos-uploads
+.freebuff
+freebuff-sites-build
+node_modules
+.env.local
+.env*.local
+tsconfig.tsbuildinfo
